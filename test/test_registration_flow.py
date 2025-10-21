@@ -23,6 +23,18 @@ def test_pass_first_step_if_valid():
     assert reg.state["step"] == "pin"
     assert reg.state["progress"] == (2, 3)
 
+def test_does_not_pass_first_step_if_not_valid():
+    reg = Registration()
+    reg.start()
+    reg.next({"firstName": "", "lastName": "Doe"})
+
+    assert reg.state["errors"] == "first name is empty"
+    assert reg.state["step"] == "UserDetails"
+
+    reg.next({"firstName": "john", "lastName": "Doe"})
+    assert "errors" not in reg.state
+
+
 
 def test_pass_second_step_if_valid():
     reg = Registration()
