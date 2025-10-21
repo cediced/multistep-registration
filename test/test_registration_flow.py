@@ -54,4 +54,14 @@ def test_registration_successful():
     }
 
 def test_back_loads_cached_data():
-    pass
+    reg = Registration()
+    reg.start()
+    reg.next({"firstName": "John", "lastName": "Doe"})
+    reg.next({"chosen pin": "1234", "confirm pin": "1234"})
+    assert reg.state["step"] == "personalData"
+
+    reg.back()
+
+    assert reg.state["step"] == "pin"
+    assert reg.state["data"]["pin"] == {"chosen pin": "1234", "confirm pin": "1234"}
+    assert reg.state["progress"] == (2, 3)

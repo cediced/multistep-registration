@@ -17,3 +17,8 @@ class Registration:
 
         if self.state["step"] != "success":
             self.state["progress"] = (self.index + 1, 3)
+
+    def back(self):
+        self.index -= 1
+        self.state["step"] = self.steps[self.index]
+        self.state["progress"] = (self.index + 1, 3)
